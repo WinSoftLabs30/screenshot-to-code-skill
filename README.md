@@ -1,5 +1,7 @@
 # Screenshot to Code — one screenshot, one honest component
 
+[![skills.sh](https://skills.sh/b/WinSoftLabs30/screenshot-to-code-skill)](https://skills.sh/WinSoftLabs30/screenshot-to-code-skill)
+
 Free agent skill. Give your agent a UI screenshot and get back **one** React + Tailwind
 component that uses your design tokens, plus a demo page and a `NOTES.md` of what the
 image genuinely could not tell it.
@@ -23,9 +25,10 @@ coding pass works from that spec, and the checks fail on the usual cheats.
    and `NOTES.md`.
 3. **Checks** reject external image URLs, token colors hardcoded as hex, missing
    demo/notes, and multiple exports.
+4. **A self-score** grades the whole run 0-100 against eight checks.
 
 Two model calls per screenshot. Everything mechanical (prompt building, JSON parsing,
-file writing, token parsing, constraint checks) is deterministic.
+file writing, token parsing, constraint checks) is deterministic in the paid edition.
 
 ## What is enforced
 
@@ -36,23 +39,32 @@ file writing, token parsing, constraint checks) is deterministic.
 - breakpoints only if the spec mentions them
 - `NOTES.md` always lists the vision pass's unknowns
 
+## Scoring your run
+
+| Check | Points |
+| --- | ---: |
+| Inputs confirmed first (screenshot path, tokens optional, name optional) | 10 |
+| Vision pass discipline (one valid JSON spec, retry <= 1, total <= 3 calls) | 15 |
+| Single component shape (one component, one default export) | 15 |
+| Spec strings copied verbatim (no invented text) | 15 |
+| Tokens are law (no hardcoded token hex) | 10 |
+| No external assets (no http(s) URLs, fonts, icon packages) | 10 |
+| Files and notes complete (`<Name>.tsx`, `<Name>.demo.tsx`, `NOTES.md`) | 10 |
+| Render proof and honesty (build result stated, vision calls disclosed) | 15 |
+
+Bands: **85-100 Ready**, **70-84 Almost**, **50-69 Needs work**, **0-49 Not safe**. Any
+invented text, external asset URL, or whole-page output sets the score to 0.
+
 ## Install
 
 ```
 npx skills add WinSoftLabs30/screenshot-to-code-skill
 ```
 
-On ClawHub (OpenClaw): `openclaw skills install @winsoftlabs30/screenshot-to-code`, or
-`clawhub install @winsoftlabs30/screenshot-to-code`.
-
-Or copy `SKILL.md` into:
-
-- **OpenCode** — `.opencode/skills/screenshot-to-code/` or
-  `~/.config/opencode/skills/screenshot-to-code/`
-- **Claude Code** — `.claude/skills/screenshot-to-code/`
-- **Other agents** — any that read `SKILL.md` and can attach an image
-
-No build step and no dependencies. Any Node version works for this manual edition.
+Copy `SKILL.md` into your agent's skills folder (for example
+`.opencode/skills/screenshot-to-code/` or `.claude/skills/screenshot-to-code/`), or install
+it from the Agensi listing. No build step and no dependencies. Any agent that reads
+`SKILL.md` and can attach an image.
 
 ## Use
 
@@ -63,10 +75,11 @@ Ask your agent:
 It asks for the image path, the tokens (optional) and a component name, then follows the
 flow: spec first, code second, checks last.
 
-## Manual edition
+## Manual edition vs paid edition
 
-This repository is the workflow and the checks. The paid edition adds seven dependency-free
-scripts that do the mechanical part:
+This is the manual workflow, the checks and the self-score. The paid **Screenshot to Code**
+edition by the same creator, WinSoftLabs, adds seven dependency-free scripts that do the
+mechanical part:
 
 | Script | What it does |
 | --- | --- |
@@ -79,7 +92,7 @@ scripts that do the mechanical part:
 | `cli.ts` | a single entry point for all of it |
 
 Backed by **41 tests** and a recorded-response demo, so the whole pipeline runs without a
-model call.
+model call. Paid edition on Agensi: https://www.agensi.io/skills/screenshot-to-code-one-screenshot-one-honest-component ($9, one-time).
 
 ## Honest limits
 
@@ -94,5 +107,4 @@ model call.
 
 ## License
 
-MIT-0 — see [LICENSE](LICENSE). Use it, modify it, redistribute it, no attribution
-needed. (ClawHub requires MIT-0, so both free channels use one license.)
+MIT-0 — see `LICENSE`. Use it, modify it, redistribute it, no attribution needed.
