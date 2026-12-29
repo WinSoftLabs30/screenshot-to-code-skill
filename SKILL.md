@@ -87,6 +87,69 @@ Inspect the generated files and fix, do not excuse:
 - Otherwise scaffold a throwaway Vite + React + Tailwind sandbox and build it.
 - If you cannot run a build, say so instead of claiming it renders.
 
+## Score your run (0-100)
+
+Score how faithfully the flow above was followed before reporting done. Each check is
+`pass`, `partial` or `fail`. **Any invented text, external asset URL, or whole-page output
+sets the score to 0 (Not safe).**
+
+### 1. Inputs confirmed first — 10 points
+- Screenshot path present before starting and the one round of questions asked (tokens
+  optional explicitly, component name optional) — **10**.
+- Missing tokens treated as "no tokens - neutral defaults" and said so — counts as pass.
+- Started without a screenshot path — **0**.
+
+### 2. Vision pass discipline — 15 points
+- Exactly one vision call that returned a single valid JSON spec with `component`, `regions`,
+  `text`, `tokens`, `breakpoints`, `unknowns` — **12**.
+- One retry with the parse error appended (if needed) and total <= 2 calls — **3**.
+- More than 3 vision calls, or raw code returned in the spec reply — **0** for this check.
+
+### 3. Single component shape — 15 points
+- Exactly one React + TypeScript component, one default export, PascalCase name — **10**.
+- Tailwind classes; tokens used via `var(--color-*)` or token classes when tokens exist — **5**.
+
+### 4. Spec strings copied verbatim — 15 points
+- Every visible string in the code appears in the spec, `?` stays `?` — **15**.
+- One invented or "improved" string — **0** for this check (hard gate).
+
+### 5. Tokens are law — 10 points
+- No hardcoded hex for any color covered by a supplied token — **10**.
+- One hardcoded token color — **0**. Unused tokens noted in NOTES, not padded in — counts pass.
+
+### 6. No external assets — 10 points
+- No `http://` / `https://` image URLs, web fonts or icon-package imports; icons are inline
+  SVG or placeholders — **10**.
+- Any external URL or font/icon import — **0** for this check (hard gate).
+
+### 7. Files and notes complete — 10 points
+- `output/<Name>.tsx`, `output/<Name>.demo.tsx`, `output/NOTES.md` all exist — **5**.
+- `NOTES.md` lists the spec's unknowns plus anything you noticed — **5**.
+
+### 8. Render proof and honesty — 15 points
+- Build/typecheck ran in the user's app or a throwaway sandbox and result is stated — **10**.
+- Could not run a build and said so plainly instead of claiming it renders — **5**.
+- Summary states how many vision calls were used and what remains unknown — **5**.
+
+### Bands
+
+- **85-100 Ready** · **70-84 Almost** · **50-69 Needs work** · **0-49 Not safe**.
+- Zero for any invented text, external asset URL, or whole page instead of one component.
+
+## Report shape
+
+```markdown
+<Name>.tsx — one React + Tailwind component from `<screenshot path>`, tokens: <tokens file / neutral defaults>.
+Vision calls: <N>. Build: <passed in ... / not run because ...>.
+Unknowns: <count> (see `output/NOTES.md`).
+
+| Check | Result | Points | Notes |
+| --- | --- | ---: | --- |
+| Inputs confirmed first | pass | 10/10 | ... |
+
+Run score: <N>/100 (<Band>).
+```
+
 ## Hard rules
 
 - **One component per screenshot.** Cards, dialogs, headers. Not a page, not a flow.
