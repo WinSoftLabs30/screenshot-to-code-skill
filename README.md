@@ -92,7 +92,7 @@ mechanical part:
 | `cli.ts` | a single entry point for all of it |
 
 Backed by **41 tests** and a recorded-response demo, so the whole pipeline runs without a
-model call. Paid edition on Agensi: https://www.agensi.io/skills/screenshot-to-code-one-screenshot-one-honest-component ($9, one-time).
+model call. Paid edition on Agensi: https://www.agensi.io/skills/screenshot-to-code-screenshot-in-component-out ($9, one-time).
 
 ## Honest limits
 
